@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sameer. | Owner Admin Original Layout Demo</title>
+  <!-- Tailwind CSS -->
+  <script src="/tailwind.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  
+  
+  <link href="/fonts.css" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="/lucide.js"></script>
+  <!-- Chart.js -->
+  <script src="/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            mint: {
+              50: '#F2F9EE',
+              100: '#E3F3DA',
+              200: '#C6E6B7',
+              300: '#B7DF9F',
+              600: '#4E8235',
+              700: '#3D6828',
+            },
+            peach: {
+              50: '#FFF7EC',
+              100: '#FFEAD1',
+              200: '#FFD29D',
+              300: '#FFC58A',
+              600: '#B86A14',
+              700: '#9A560C',
+            },
+            charcoal: {
+              DEFAULT: '#232629',
+              soft: '#2B2E33',
+              bar: '#26292E',
+            },
+            muted: '#8A9099',
+          },
+          boxShadow: {
+            guru: '0 8px 30px rgba(0, 0, 0, 0.035)',
+            guruHover: '0 12px 34px rgba(0, 0, 0, 0.06)',
+            soft: '0 4px 16px rgba(0, 0, 0, 0.03)',
+          },
+          borderRadius: {
+            card: '20px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #232629;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .nav-active {
+      background-color: #C6E6B7;
+      color: #232629;
+      font-weight: 700;
+    }
+    .nav-item {
+      transition: all 0.18s ease;
+    }
+    .nav-item:not(.nav-active):hover {
+      background-color: #F4F5F6;
+      color: #232629;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-item {
+      opacity: 0;
+      animation: fadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .stagger-1 { animation-delay: 0.03s; }
+    .stagger-2 { animation-delay: 0.07s; }
+    .stagger-3 { animation-delay: 0.11s; }
+    .stagger-4 { animation-delay: 0.15s; }
+    .stagger-5 { animation-delay: 0.19s; }
+    .hover-lift {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.18s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.055);
+    }
+    .progress-bar-fill {
+      width: 0%;
+      transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pulse-dot {
+      position: relative;
+      display: inline-flex;
+      width: 8px;
+      height: 8px;
+    }
+    .pulse-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #E07A22;
+      opacity: 0.65;
+      animation: pingSoft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .pulse-dot::after {
+      content: '';
+      position: relative;
+      display: inline-flex;
+      border-radius: 9999px;
+      width: 8px;
+      height: 8px;
+      background-color: #D96B0B;
+    }
+    @keyframes pingSoft {
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+    .slide-in-right {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    /* Custom soft scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #E2E5E9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #CBD0D6; }
+  </style>
+<style>#sidebar [data-nav="fleet"] {
+  white-space: nowrap;
+  padding-right: 6px;
+  gap: 4px;
+  text-align: left;
+}
+#bus-count { padding-inline: 5px; }
+#drawer-content .border-b.flex.flex-wrap {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+}
+#drawer-content .border-b.flex.flex-wrap button {
+  padding-inline: 5px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+#drawer-content .justify-between { gap: 10px; }
+#drawer-content .justify-between > :last-child { flex-shrink: 0; }
+button[onclick="openExpenseEditor(selectedExpense)"] { flex: none; white-space: nowrap; }
+button[onclick^="selectedExpense="] { display: flex; flex-direction: column; align-items: start; }
+#expense-bus-filter { max-width: 100%; }
+@media (max-width: 550px) {
+  #drawer-content .border-b.flex.flex-wrap { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #drawer-content > .p-6 { padding-inline: 16px; }
+  #drawer-content input { min-width: 0; max-width: 100%; }
+  div:has(>button[onclick="openExpenseEditor(selectedExpense)"]) { flex-wrap: wrap; gap: 8px; }
+}
+</style><link rel="icon" type="image/webp" href="/logo-fast-v1.webp"></head>
+<body class="min-h-screen bg-[#FAFAFA] text-charcoal">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SIMPLE ADMIN LOGIN PAGE ("Guru." Light Pastel Aesthetic)           -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="min-h-screen flex">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/20 z-30 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+    <!-- Left Pure White Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[240px] bg-white border-r border-gray-100 flex flex-col justify-between p-5 transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+      <div>
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-3 mb-9">
+          <div onclick="navigate('home')" class="flex items-center gap-1 cursor-pointer">
+            <svg role="img" aria-label="Sameer Travel Ltd" viewBox="340 200 856 574" width="140" style="display:block;height:auto"><image href="/logo-fast-v1.webp" width="1536" height="1024"/></svg>
+          </div>
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-muted hover:bg-gray-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="space-y-1.5">
+          <button onclick="navigate('home')" data-nav="home" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-muted">
+            <i data-lucide="layout-grid" class="w-[18px] h-[18px]"></i>
+            <span>Owner Home</span>
+          </button>
+
+          <button onclick="navigate('schools')" data-nav="schools" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium text-muted">
+            <span class="flex items-center gap-3">
+              <i data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i>
+              <span>Schools</span>
+            </span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint-100 text-mint-700" id="school-count">0</span>
+          </button>
+
+          <button onclick="navigate('fleet')" data-nav="fleet" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium text-muted">
+            <span class="flex items-center gap-3">
+              <i data-lucide="bus-front" class="w-[18px] h-[18px]"></i>
+              <span>Fleet & Expenses</span>
+            </span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-peach-100 text-peach-700" id="bus-count">0</span>
+          </button>
+
+          <button onclick="navigate('accounts')" data-nav="accounts" id="nav-accounts" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium text-muted">
+            <span class="flex items-center gap-3">
+              <i data-lucide="receipt" class="w-[18px] h-[18px]"></i>
+              <span>Accounts / Tally</span>
+            </span>
+          </button>
+
+          <button onclick="navigate('admin')" data-nav="admin" id="nav-admin" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium text-muted">
+            <span class="flex items-center gap-3">
+              <i data-lucide="shield-check" class="w-[18px] h-[18px]"></i>
+              <span>Admin Controls</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Role / Sign Out Soft Card (Guru "Upgrade" card style) -->
+      <div class="bg-[#FAFAFA] rounded-2xl p-4 border border-gray-100 text-center">
+        <div class="w-9 h-9 rounded-full bg-mint-100 text-mint-700 flex items-center justify-center mx-auto mb-2.5">
+          <i data-lucide="user-check" class="w-4 h-4"></i>
+        </div>
+        <p id="sidebar-role-title" class="text-xs font-bold text-charcoal">Owner Access</p>
+        <p class="text-[11px] text-muted mt-0.5 mb-3">Fictional demo fleet</p>
+        
+        <button onclick="showLoginView()" class="w-full py-1.5 text-xs font-semibold text-muted hover:text-charcoal flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-4 sm:p-5 lg:p-6 max-w-[1460px] mx-auto w-full">
+      <!-- Top Greeting Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-white shadow-soft text-charcoal">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 id="header-greeting" class="text-lg sm:text-xl font-extrabold text-charcoal tracking-tight leading-snug">Owner Dashboard</h1>
+            <p id="header-subtitle" class="text-xs text-muted font-medium mt-0.5">Monday, 21 December 2026 · Fictional demo · demo roster · Fictional expenses and attendance</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="header-cta-btn" onclick="openQuickAddFuelModal()" class="px-4 py-2.5 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold shadow-soft transition flex items-center gap-2">
+            <i data-lucide="fuel" class="w-4 h-4"></i>
+            <span>+ Add Fuel Log</span>
+          </button>
+
+          <button onclick="navigate('home'); scrollToAlerts();" class="relative w-10 h-10 rounded-xl bg-white shadow-soft border border-gray-100 flex items-center justify-center text-charcoal hover:bg-gray-50 transition" title="Priority Alerts">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-peach-300 ring-2 ring-white"></span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2.5 pl-2">
+            <div class="w-10 h-10 rounded-full bg-mint-200 text-charcoal font-extrabold text-xs flex items-center justify-center">
+              SD
+            </div>
+            <div class="text-left">
+              <p class="text-xs font-bold text-charcoal leading-tight">Owner</p>
+              <p id="header-role-badge" class="text-[11px] text-muted font-medium">Owner · Global</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <div id="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-black/25 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div id="modal-content" class="bg-white rounded-[24px] shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto fade-in"></div>
+  </div>
+
+  <!-- Slide-over Drawer Container (for Bus Profiles) -->
+  <div id="drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/20 backdrop-blur-[2px] flex justify-end" onclick="closeDrawerOnBackdrop(event)">
+    <div id="drawer-content" class="bg-white w-full max-w-xl h-full shadow-2xl overflow-y-auto slide-in-right"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DATA & APPLICATION LOGIC                                              -->
+  <!-- ===================================================================== -->
+  <script src="/owner-admin/sample.js"></script>
+  <script>
+    // ---------- GLOBAL STATE ----------
+    const state = {
+      currentView: 'home',
+      role: 'Owner', // 'Owner' | 'Office Staff'
+      timeframe: 'Last 12 Months',
+      selectedSchoolId: null,
+      schoolDateRange: 'This Month (Dec 2026)',
+      fleetSearch: '',
+      fleetFilter: 'All',
+      drawerBusId: null,
+      drawerTab: 'overview',
+      accountsTab: 'All',
+      selectedTallyIds: new Set(),
+      adminTab: 'geo',
+    };
+
+
+const xData=sample;
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=(v,p)=>p+Array.from(String(v),c=>c.codePointAt(0).toString(16)).join('_');
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const within=(a,b)=>String(a??'').trim()===String(b??'').trim();
+const iso=v=>v==null||v===''?'':/^\d+(\.\d+)?$/.test(String(v))?new Date((Number(v)-25569)*86400000).toISOString().slice(0,10):String(v);
+const df=v=>iso(v)?new Date(iso(v)+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Not recorded';
+let cache={};
+try{cache=JSON.parse(localStorage.getItem('showcase-fiction-v1')||'{}');}catch{}
+const savedSchools=cache.schools||[];
+const schoolZones=cache.zones||{};
+const demoEntries=[...xData.fleet,...(cache.entries||[])];
+const recentAudit=cache.audit||[];
+const firstBySchool=new Map(xData.schools.map(r=>[r[0],r]));
+const assignments=xData.schools.filter(r=>r[4]&&r[3]);
+const realBusNumbers=uniq(assignments.map(r=>r[4]));
+const attendanceDays=['2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-19'];
+function demoAttendance(staffId,day){
+ const i=attendanceDays.indexOf(day);
+ if(i<0)return null;
+ const offset=String(staffId).split('').reduce((a,c)=>a+c.charCodeAt(0),0)%6;
+ return ['Present','Late','Absent','Present','Leave',null][(i+offset)%6];
+}
+const schools=[...Array.from(firstBySchool,([id,r])=>({key:id,id:uid(id,'s'),name:safe(r[1]),area:safe(r[2]),radius:r[5]??null,
+ buses:uniq(assignments.filter(a=>within(a[0],id)).map(a=>uid(a[4],'b'))),
+ staff:xData.staff.filter(a=>within(a[5],id)).map(a=>({key:a[0],id:uid(a[0],'e'),name:safe(a[1]),role:safe(a[2]),phone:safe(a[3]),bus:safe(a[4]),status:'View demo calendar'}))
+})),...savedSchools.map(r=>({key:r.key,id:uid(r.key,'s'),name:safe(r.name),area:safe(r.area),radius:r.radius,buses:[],staff:[]}))];
+for(const s of schools){
+ s.assignedSlots=s.buses.length;s.sharedCount=s.buses.filter(b=>schools.filter(t=>t.buses.includes(b)).length>1).length;
+ s.uniqueCount=s.assignedSlots;
+ const entries=s.staff.flatMap(st=>attendanceDays.map(d=>demoAttendance(st.key,d))).filter(Boolean);
+ s.attendance=entries.length?Math.round(100*entries.filter(v=>v==='Present'||v==='Late').length/entries.length)+'%':'Not recorded';
+ s.lateMarks=entries.length?entries.filter(v=>v==='Late').length:'Not recorded';s.leaves=entries.length?entries.filter(v=>v==='Leave').length:'Not recorded';s.uncovered='Not recorded';
+}
+function busRow(key,isDemo=false){
+ const records=isDemo?demoEntries.filter(x=>x[1]===key):[];
+ const emi=records.filter(x=>x[2]==='EMI');
+ const service=records.filter(x=>['Service','Maintenance'].includes(x[2]));
+ const fuel=records.filter(x=>x[2]==='Fuel');
+ const routes=assignments.filter(r=>r[4]===key);
+ const doc=Object.fromEntries(records.filter(x=>['Insurance','Fitness','Permit','PUC'].includes(x[2])).map(x=>[x[2],{date:df(x[4]),status:safe(x[6])}]));
+ const due=emi.find(x=>x[6]==='Overdue')||emi.find(x=>x[6]==='Upcoming');
+ return {key,id:uid(key,'b'),display:safe(key),model:isDemo?'Fictional demo bus':'demo roster bus',school:safe(uniq(routes.map(r=>r[1])).join(', ')),route:safe(uniq(routes.map(r=>r[3])).join(', ')||'Not recorded'),shared:uniq(routes.map(r=>r[0])).length>1,status:service.some(r=>r[6]==='In workshop')?'Workshop':'Not recorded',driver:safe(xData.staff.find(r=>r[4]===key)?.[1]||'Unassigned'),odometerReliable:false,currentKm:'Not recorded',emiDueDate:df(due?.[4]),emiAmount:due?.[7],serviceDueDate:df(service.find(x=>x[4])?.[4]),serviceDueKm:service.find(x=>x[9])?.[9]||'Not recorded',workshopDays:'Not recorded',compliance:doc,
+ emiHistory:emi.map(x=>({month:df(x[4]),date:df(x[5]),amount:x[7],status:safe(x[6])})),
+ fuelLogs:fuel.map(x=>({date:df(x[3]),litres:x[8],km:x[9],cost:x[7]})),
+ serviceHistory:service.map(x=>({date:df(x[3]||x[4]),work:safe(x[10]),cost:x[7],days:'Not recorded'}))};
+}
+const buses=realBusNumbers.map(k=>busRow(k,true));
+const tallyEntries=demoEntries.filter(r=>['EMI','Fuel','Service','Maintenance'].includes(r[2])).map(r=>({id:uid(r[0],'t'),date:df(r[3]||r[4]),category:r[2],ref:safe((r[11]||r[0])+' · '+r[1]+' · '+r[10]),amount:r[7],paymentStatus:r[5]?'Paid':r[2]==='EMI'?safe(r[6]):'Not recorded',tallyStatus:(cache.exports||[]).includes(uid(r[0],'t'))||r[12]==='Exported'?'Exported':'Not Posted'}));
+const geoAreas=schools.map(s=>({id:s.id,school:s.name,zone:s.area,buses:s.buses.length,radius:schoolZones[s.id]?.radius??s.radius}));
+const employees=xData.staff.map(r=>({id:uid(r[0],'e'),name:safe(r[1]),email:safe(r[0]),role:safe(r[2]),scope:schools.find(s=>s.key===r[5])?.name||'Not recorded',active:cache.disabled?.[uid(r[0],'e')]!==true}));
+const auditLogs=recentAudit;
+
+    // Chart instances
+    let overviewChart = null;
+    let impressionChart = null;
+    let statusDonutChart = null;
+
+    // ---------- HELPERS ----------
+    function formatINR(num) {
+      return num==null||num===''?'Not recorded':'₹'+Number(num).toLocaleString('en-IN');
+    }
+
+    function logAudit(category, detail) {
+      const now = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      auditLogs.unshift({
+        time: `Today, ${now}`,
+        user: state.role === 'Owner' ? 'Demo owner' : 'Demo office staff',
+        category,
+        detail
+      });
+    }
+
+    function showToast(msg, tone = 'mint') {
+      const container = document.getElementById('toast-container');
+      const bg = tone === 'peach' ? 'bg-peach-200 text-charcoal' : tone === 'charcoal' ? 'bg-charcoal text-white' : 'bg-mint-200 text-charcoal';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-guruHover text-xs font-bold flex items-center gap-2 fade-in ${bg}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function downloadCSV(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/^\s*[=+@-]/,"'$&").replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${filename}`, 'peach');
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+    }
+
+    let returnTo
+const dialog=document.getElementById('modal-content')
+dialog.setAttribute('role','dialog')
+dialog.setAttribute('aria-modal','true')
+dialog.tabIndex=-1
+const controls=()=>Array.from(dialog.querySelectorAll('input,select,button,textarea,a[href]')).filter(x=>!x.disabled&&x.getClientRects().length)
+function openModal(html){
+ if(!dialog.contains(document.activeElement))returnTo=document.activeElement
+ dialog.innerHTML=html
+ dialog.setAttribute('aria-label',dialog.querySelector('h2,h3')?.innerText||'Demo dialog')
+ document.getElementById('modal-overlay').classList.remove('hidden')
+ document.getElementById('app-shell').inert=true
+ lucide.createIcons()
+ ;(controls()[0]||dialog).focus()
+}
+function closeModal(){
+ document.getElementById('modal-overlay').classList.add('hidden')
+ document.getElementById('app-shell').inert=false
+ returnTo?.focus()
+}
+dialog.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();closeModal()}
+ if(e.key!=='Tab')return
+ const a=controls(),i=a.indexOf(document.activeElement)
+ e.preventDefault()
+ ;(a[(i+(e.shiftKey?-1:1)+a.length)%a.length]||dialog).focus()
+})
+function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modal-overlay') closeModal();
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.add('hidden');
+    }
+
+    function closeDrawerOnBackdrop(e) {
+      if (e.target.id === 'drawer-overlay') closeDrawer();
+    }
+
+    function scrollToAlerts() {
+      setTimeout(() => document.getElementById('priority-alerts-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+    }
+
+    // Smooth animated number count-up for KPIs
+    function animateCountUps() {
+      document.querySelectorAll('[data-countup]').forEach(el => {
+        const target = parseInt(el.dataset.countup, 10);
+        const duration = 550;
+        const startTime = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    // Animate horizontal progress bars smoothly after mount
+    function animateProgressBars() {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.querySelectorAll('.progress-bar-fill[data-width]').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }, 60);
+      });
+    }
+
+    // ---------- LOGIN ----------
+    async function showLoginView(){const r=await fetch('/owner-admin/logout',{method:'POST'});if(r.ok)location.replace('/owner-admin');else showToast('Please retry sign out')} function navigate(view, opts = {}) {
+      state.currentView = view;
+      const sc=document.getElementById('school-count'), bc=document.getElementById('bus-count');if(sc)sc.textContent=schools.length;if(bc)bc.textContent=realBusNumbers.length;
+      if (view !== 'schools') state.selectedSchoolId = null;
+
+      document.querySelectorAll('.nav-item[data-nav]').forEach(btn => {
+        if (btn.dataset.nav === view) {
+          btn.classList.add('nav-active');
+        } else {
+          btn.classList.remove('nav-active');
+        }
+      });
+
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+
+      const subtitles = {
+        home: 'Monday, 21 December 2026 · Roster snapshot · Demo expenses and attendance',
+        schools: 'Analytics → Schools · Shared buses are separated to prevent double-counting',
+        fleet: 'Fleet & Expenses · Bus profiles, EMI, fuel logs & compliance reminders',
+        accounts: 'Accounts / Tally · Payment status and Tally posting status tracked separately',
+        admin: 'Admin Controls · Geo-areas, permissions, resets & chronological audit log',
+      };
+      document.getElementById('header-subtitle').textContent = 'Fictional demo · No live payroll, GPS or Tally';
+
+      if (view === 'home') renderHomeView();
+      if (view === 'schools') {
+        if (opts.schoolId) state.selectedSchoolId = opts.schoolId;
+        renderSchoolsView();
+      }
+      if (view === 'fleet') {
+        renderFleetView();
+        if (opts.busId) setTimeout(() => openBusDrawer(opts.busId), 50);
+      }
+      if (view === 'accounts') renderAccountsView();
+      if (view === 'admin') renderAdminView();
+      lucide.createIcons();
+    }
+
+    // =====================================================================
+    // 1. OWNER HOME ("Guru." Layout & Exact Color Harmony)
+    // =====================================================================
+    function renderHomeView() {
+      const rosterTotal=realBusNumbers.length;
+      const container = document.getElementById('view-container');
+      container.innerHTML = `
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch fade-in">
+
+          <!-- Left / Center Main Content (8 cols) -->
+          <div class="xl:col-span-8 flex flex-col gap-5">
+
+            <!-- Combined Bar + Line Chart Card -->
+            <div class="stagger-item stagger-1 bg-white rounded-[20px] shadow-guru p-5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <h2 class="text-[15px] font-extrabold text-charcoal tracking-tight">Fleet & Expense Overview</h2>
+                  <div class="flex items-center gap-3 text-[11px] font-semibold text-muted">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mint-200 inline-block"></span>Service & maintenance</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-peach-200 inline-block"></span>Fuel Spend</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-charcoal inline-block"></span>Total Cost</span>
+                  </div>
+                </div>
+                <select onchange="state.timeframe=this.value; renderOverviewChart();" class="text-xs font-semibold text-charcoal bg-[#FAFAFA] border border-gray-200 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-mint-200 cursor-pointer">
+                  <option ${state.timeframe === 'Last 12 Months' ? 'selected' : ''}>Last 12 Months</option>
+                  <option ${state.timeframe === 'Last 30 Days' ? 'selected' : ''}>Last 30 Days</option>
+                  <option ${state.timeframe === 'This Week' ? 'selected' : ''}>This Week</option>
+                </select>
+              </div>
+              <div class="h-[235px] w-full">
+                <canvas id="overviewChart"></canvas>
+              </div>
+            </div>
+
+            <!-- 3 Airy KPI Mini-Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div onclick="navigate('fleet')" class="stagger-item stagger-2 hover-lift cursor-pointer bg-white rounded-[20px] shadow-guru p-4 flex items-center justify-between">
+                <div>
+                  <div class="w-8 h-8 rounded-xl bg-mint-50 flex items-center justify-center text-mint-700 mb-2.5">
+                    <i data-lucide="bus-front" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-xs font-semibold text-muted">Total Buses</p>
+                  <p class="text-[11px] text-mint-700 font-semibold mt-0.5">From demo roster</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[26px] leading-none font-extrabold text-mint-600 tabular-nums" data-countup="${rosterTotal}">${rosterTotal}</p>
+                  <svg class="w-14 h-5 mt-2.5 ml-auto" viewBox="0 0 60 20" fill="none">
+                    <path d="M2 16L14 10L26 13L38 6L50 8L58 3" stroke="#B7DF9F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div onclick="navigate('admin')" class="stagger-item stagger-3 hover-lift cursor-pointer bg-white rounded-[20px] shadow-guru p-4 flex items-center justify-between">
+                <div>
+                  <div class="w-8 h-8 rounded-xl bg-[#FAFAFA] flex items-center justify-center text-charcoal mb-2.5">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-xs font-semibold text-muted">Total Employees</p>
+                  <p class="text-[11px] text-muted font-medium mt-0.5">Unique staff in demo</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[26px] leading-none font-extrabold text-charcoal tabular-nums" data-countup="${employees.length}">${employees.length}</p>
+                  <svg class="w-14 h-5 mt-2.5 ml-auto" viewBox="0 0 60 20" fill="none">
+                    <path d="M2 14L16 14L28 9L40 11L50 6L58 5" stroke="#C6E6B7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div onclick="navigate('schools');" class="stagger-item stagger-4 hover-lift cursor-pointer bg-white rounded-[20px] shadow-guru p-4 flex items-center justify-between">
+                <div>
+                  <div class="w-8 h-8 rounded-xl bg-peach-50 flex items-center justify-center text-peach-700 mb-2.5">
+                    <i data-lucide="wrench" class="w-4 h-4"></i>
+                  </div>
+                  <p class="text-xs font-semibold text-muted">Total Schools</p>
+                  <p class="text-[11px] text-peach-700 font-semibold mt-0.5">From roster + local adds</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[26px] leading-none font-extrabold text-peach-600 tabular-nums" data-countup="${schools.length}">${schools.length}</p>
+                  <svg class="w-14 h-5 mt-2.5 ml-auto" viewBox="0 0 60 20" fill="none">
+                    <path d="M2 8L14 13L26 10L38 15L50 11L58 14" stroke="#FFD29D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Priority Alerts + Fuel & Cost Trend (flex-1 to match right column height) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+              <!-- Priority Alerts -->
+              <div id="priority-alerts-card" class="stagger-item stagger-4 lg:col-span-7 bg-white rounded-[20px] shadow-guru p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-3.5">
+                  <div class="flex items-center gap-2">
+                    <span class="pulse-dot"></span>
+                    <h3 class="text-[14px] font-extrabold text-charcoal">Priority Alerts & Missing Staff</h3>
+                  </div>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-700">Fleet Demo</span>
+                </div>
+
+                <div class="space-y-2.5 flex-1 flex flex-col justify-center">
+${alertsHTML()}
+</div>
+</div>
+
+              <!-- Fuel & Cost Trend Smooth Spline -->
+              <div class="stagger-item stagger-5 lg:col-span-5 bg-white rounded-[20px] shadow-guru p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 class="text-[14px] font-extrabold text-charcoal">Fuel & Cost Trend</h3>
+                    <p class="text-[11px] text-muted">Last 7 days · Demo paid fuel (₹ thousands)</p>
+                  </div>
+                  <span class="text-[11px] font-bold text-mint-700 bg-mint-100 px-2 py-0.5 rounded-full">Demo</span>
+                </div>
+                <div class="h-[172px] w-full">
+                  <canvas id="impressionChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Summary Column (4 cols) -->
+          <div class="xl:col-span-4 flex flex-col gap-5">
+
+            <!-- Signature "Your Earnings"-Style Card (WHITE TOP + SLIM CHARCOAL FOOTER BAR) -->
+            <div class="stagger-item stagger-2 bg-white rounded-[20px] shadow-guru overflow-hidden">
+              <div class="p-5">
+                <div class="flex items-center justify-between mb-3.5">
+                  <h3 class="text-[14px] font-extrabold text-charcoal">Fleet Readiness</h3>
+                  <i data-lucide="trending-up" class="w-4 h-4 text-muted"></i>
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="py-1.5 rounded-xl bg-[#FAFAFA]">
+                    <p class="text-[11px] font-medium text-muted">On Duty</p>
+                    <p class="text-2xl font-extrabold text-charcoal tabular-nums mt-0.5" >—</p>
+                  </div>
+                  <div class="py-1.5 rounded-xl bg-peach-50/60">
+                    <p class="text-[11px] font-medium text-muted">Workshop</p>
+                    <p class="text-2xl font-extrabold text-peach-600 tabular-nums mt-0.5" >—</p>
+                  </div>
+                  <div class="py-1.5 rounded-xl bg-mint-50/70">
+                    <p class="text-[11px] font-medium text-muted">Standby</p>
+                    <p class="text-2xl font-extrabold text-mint-600 tabular-nums mt-0.5" >—</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slim Charcoal Footer Strip -->
+              <div class="bg-charcoal-bar px-5 py-3.5 flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] text-gray-300 font-medium">Uncovered Shifts</p>
+                  <p class="text-lg font-extrabold text-white tabular-nums leading-tight">Not recorded</p>
+                </div>
+                <button onclick="navigate('schools')" class="px-4 py-2 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold transition transform hover:scale-[1.02] active:scale-[0.98]">
+                  Review Now
+                </button>
+              </div>
+            </div>
+
+            <!-- School Bus Allocation Horizontal Pastel Bars -->
+            <div class="stagger-item stagger-3 bg-white rounded-[20px] shadow-guru p-5 flex-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="text-[14px] font-extrabold text-charcoal">School Bus Allocation</h3>
+                <button onclick="navigate('schools')" class="text-[11px] font-bold text-mint-700 hover:underline">Analytics →</button>
+              </div>
+              <div class="space-y-3 my-auto">
+                ${schools.slice(0,4).map(s => {
+                  const pct = Math.round((s.assignedSlots / Math.max(1,schools.reduce((sum,item)=>sum+item.assignedSlots,0))) * 100);
+                  const barW = Math.min(Math.max(pct * 3.1, 22), 100);
+                  return `
+                    <div onclick="navigate('schools', {schoolId:'${s.id}'})" class="cursor-pointer group">
+                      <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-semibold text-charcoal group-hover:text-mint-700 transition truncate pr-2">${s.name}</span>
+                        <span class="text-[11px] font-bold text-muted tabular-nums shrink-0">${s.assignedSlots} slots (${pct}%)</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-mint-50 overflow-hidden">
+                        <div class="progress-bar-fill h-full rounded-full bg-mint-200 group-hover:bg-mint-300" data-width="${barW}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Thin Pastel Donut Chart -->
+            <div class="stagger-item stagger-4 bg-white rounded-[20px] shadow-guru p-5">
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-[14px] font-extrabold text-charcoal">Fleet Status</h3>
+                <span class="text-[11px] font-semibold text-muted">${rosterTotal} roster buses</span>
+              </div>
+              <div class="flex items-center gap-5">
+                <div class="relative w-24 h-24 shrink-0">
+                  <canvas id="statusDonutChart"></canvas>
+                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span class="text-base font-extrabold text-charcoal tabular-nums">${rosterTotal}</span>
+                  </div>
+                </div>
+                <div class="space-y-2 text-xs font-medium text-muted">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-mint-200 inline-block"></span>
+                    <span>Recorded assignments only</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-peach-200 inline-block"></span>
+                    <span>Duty status not connected</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `;
+
+      renderOverviewChart();
+      renderImpressionChart();
+      renderStatusDonut();
+      animateCountUps();
+      animateProgressBars();
+    }
+
+    function renderOverviewChart() {
+      const ctx = document.getElementById('overviewChart');
+      if (!ctx) return;
+      if (overviewChart) overviewChart.destroy();
+
+      const series = fleetPeriods(state.timeframe);
+
+      overviewChart = new Chart(ctx, {
+        data: {
+          labels: series.labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Service & maintenance',
+              data: series.duty,
+              backgroundColor: '#C6E6B7',
+              borderRadius: 6,
+              barPercentage: 0.65,
+              categoryPercentage: 0.72,
+            },
+            {
+              type: 'bar',
+              label: 'Fuel Spend',
+              data: series.fuel,
+              backgroundColor: '#FFD29D',
+              borderRadius: 6,
+              barPercentage: 0.65,
+              categoryPercentage: 0.72,
+            },
+            {
+              type: 'line',
+              label: 'Total Cost Trend',
+              data: series.total,
+              borderColor: '#232629',
+              backgroundColor: '#232629',
+              borderWidth: 2,
+              tension: 0.45,
+              pointRadius: 2.5,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#232629',
+              pointBorderWidth: 2,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#232629',
+              padding: 10,
+              cornerRadius: 10,
+              titleFont: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' },
+              bodyFont: { family: 'Plus Jakarta Sans', size: 11 },
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#8A9099', font: { size: 11 } } },
+            y: { grid: { color: '#F2F4F7' }, border: { display: false }, ticks: { color: '#8A9099', font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderImpressionChart() {
+      const ctx = document.getElementById('impressionChart');
+      if (!ctx) return;
+      if (impressionChart) impressionChart.destroy();
+      impressionChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: fleetPeriods('This Week').labels,
+          datasets: [{
+            data: fleetPeriods('This Week').fuel,
+            borderColor: '#B7DF9F',
+            backgroundColor: 'rgba(198, 230, 183, 0.18)',
+            borderWidth: 2.5,
+            tension: 0.48,
+            fill: true,
+            pointRadius: 3,
+            pointBackgroundColor: '#FFFFFF',
+            pointBorderColor: '#4E8235',
+            pointBorderWidth: 2,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#8A9099', font: { size: 10 } } },
+            y: { grid: { color: '#F4F5F7' }, border: { display: false }, ticks: { color: '#8A9099', font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function renderStatusDonut() {
+      const ctx = document.getElementById('statusDonutChart');
+      if (!ctx) return;
+      if (statusDonutChart) statusDonutChart.destroy();
+      statusDonutChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Roster buses'],
+          datasets: [{
+            data: [realBusNumbers.length],
+            backgroundColor: ['#C6E6B7', '#FFD29D'],
+            borderWidth: 0,
+          }]
+        },
+        options: {
+          cutout: '76%',
+          plugins: { legend: { display: false } },
+          maintainAspectRatio: false,
+        }
+      });
+    }
+
+    // =====================================================================
+    // 2. ANALYTICS -> SCHOOLS
+    // =====================================================================
+    function renderSchoolsView() {
+      const container = document.getElementById('view-container');
+
+      if (state.selectedSchoolId) {
+        const s = schools.find(x => x.id === state.selectedSchoolId);
+        container.innerHTML = `
+          <div class="space-y-6 fade-in">
+            <button onclick="state.selectedSchoolId=null; renderSchoolsView();" class="inline-flex items-center gap-2 text-xs font-bold text-muted hover:text-charcoal transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Schools
+            </button>
+
+            <div class="bg-white rounded-[20px] shadow-guru p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="text-xl font-extrabold text-charcoal">${s.name}</h2>
+                <p class="text-xs text-muted mt-1">${s.area} · ${s.uniqueCount} unique buses (${s.sharedCount} shared across schools)</p>
+              </div>
+              <button onclick="exportSchoolCSV('${s.id}')" class="px-4 py-2.5 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold transition flex items-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i> Export School CSV
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white rounded-[20px] shadow-guru p-5">
+                <p class="text-xs text-muted font-medium">Attendance Rate</p>
+                <p class="text-2xl font-extrabold text-mint-600 tabular-nums mt-1">${s.attendance}</p>
+              </div>
+              <div class="bg-white rounded-[20px] shadow-guru p-5">
+                <p class="text-xs text-muted font-medium">Late Marks</p>
+                <p class="text-2xl font-extrabold text-peach-600 tabular-nums mt-1">${s.lateMarks}</p>
+              </div>
+              <div class="bg-white rounded-[20px] shadow-guru p-5">
+                <p class="text-xs text-muted font-medium">Leaves</p>
+                <p class="text-2xl font-extrabold text-charcoal tabular-nums mt-1">${s.leaves}</p>
+              </div>
+              <div class="bg-white rounded-[20px] shadow-guru p-5">
+                <p class="text-xs text-muted font-medium">Uncovered Shifts</p>
+                <p class="text-2xl font-extrabold ${s.uncovered > 0 ? 'text-peach-600' : 'text-mint-600'} tabular-nums mt-1">${s.uncovered}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-white rounded-[20px] shadow-guru p-6">
+                <h3 class="text-sm font-extrabold text-charcoal mb-4">Assigned Buses & Routes</h3>
+                <div class="space-y-3">
+                  ${s.buses.map(bId => {
+                    const b = buses.find(x => x.id === bId);
+                    return `
+                      <div onclick="navigate('fleet', {busId:'${bId}'})" class="cursor-pointer flex items-center justify-between p-3.5 rounded-2xl bg-[#FAFAFA] hover:bg-mint-50/70 transition">
+                        <div>
+                          <p class="text-xs font-bold text-charcoal">${b?.display || bId} ${b?.shared ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-peach-100 text-peach-700 font-bold">Shared</span>' : ''}</p>
+                          <p class="text-[11px] text-muted mt-0.5">${b?.route || ''}</p>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${b?.status === 'Workshop' ? 'bg-peach-100 text-peach-700' : 'bg-mint-100 text-mint-700'}">${b?.status || 'Not recorded'}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="bg-white rounded-[20px] shadow-guru p-6">
+                <h3 class="text-sm font-extrabold text-charcoal mb-4">Drivers & Attendants</h3>
+                <div class="space-y-3">
+                  ${s.staff.map(st => `
+                    <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FAFAFA]">
+                      <div>
+                        <p class="text-xs font-bold text-charcoal">${st.name} <span class="font-medium text-muted">· ${st.role}</span></p>
+                        <p class="text-[11px] text-muted mt-0.5">Route ${st.phone} · ${st.bus}</p>
+                      </div>
+                      <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${st.status === 'Present' ? 'bg-mint-100 text-mint-700' : 'bg-peach-100 text-peach-700'}"></span><button onclick="staffCalendar('${st.id}')" class="rounded-xl bg-mint-100 px-3 py-2 text-xs font-bold">Attendance</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Double-Count Guard Banner -->
+          <div class="bg-mint-50 border border-mint-200/70 rounded-[20px] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-mint-200 text-charcoal flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-charcoal">Double-Count Guard Active · Company Unique Total: ${realBusNumbers.length} Buses &nbsp;|&nbsp; Assigned Slots: ${schools.reduce((n,s)=>n+s.assignedSlots,0)}</p>
+                <p class="text-[11px] text-mint-700 mt-0.5">Attendance in this view is fictional demo data. Roster assignments are from Excel.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <select onchange="state.schoolDateRange=this.value" class="text-xs font-semibold bg-white border border-mint-200 rounded-xl px-3 py-2 text-charcoal">
+                <option>This Month (Dec 2026)</option>
+                <option>Last Month (Nov 2026)</option>
+                <option>Academic Term Q4</option>
+              </select>
+              <button onclick="exportAllSchoolsCSV()" class="px-4 py-2 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold transition flex items-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Schools Table -->
+          <div class="bg-white rounded-[20px] shadow-guru overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-[#FAFAFA] border-b border-gray-100">
+                  <tr class="text-[11px] font-bold text-muted uppercase tracking-wider">
+                    <th class="py-4 px-6">School (Click to view)</th>
+                    <th class="py-4 px-4">Assigned Slots</th>
+                    <th class="py-4 px-4">Attendance</th>
+                    <th class="py-4 px-4">Late Marks</th>
+                    <th class="py-4 px-4">Leaves</th>
+                    <th class="py-4 px-6 text-right">Uncovered</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50 text-xs">
+                  ${schools.map(s => `
+                    <tr onclick="state.selectedSchoolId='${s.id}'; renderSchoolsView();" class="cursor-pointer hover:bg-mint-50/40 transition">
+                      <td class="py-4 px-6">
+                        <p class="font-bold text-charcoal">${s.name}</p>
+                        <p class="text-[11px] text-muted">${s.area}</p>
+                      </td>
+                      <td class="py-4 px-4">
+                        <span class="font-bold text-charcoal tabular-nums">${s.assignedSlots}</span>
+                        ${s.sharedCount > 0 ? `<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-peach-100 text-peach-700">${s.sharedCount} shared</span>` : ''}
+                      </td>
+                      <td class="py-4 px-4 font-bold text-mint-700 tabular-nums">${s.attendance}</td>
+                      <td class="py-4 px-4 font-medium text-charcoal tabular-nums">${s.lateMarks}</td>
+                      <td class="py-4 px-4 font-medium text-charcoal tabular-nums">${s.leaves}</td>
+                      <td class="py-4 px-6 text-right">
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${s.uncovered > 0 ? 'bg-peach-100 text-peach-700' : 'bg-mint-100 text-mint-700'}">${s.uncovered}</span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportAllSchoolsCSV() {
+      downloadCSV('Sameer_Schools_Analytics.csv', [
+        ['School', 'Area', 'Assigned Slots', 'Shared Buses', 'Attendance %', 'Late Marks', 'Leaves', 'Uncovered'],
+        ...schools.map(s => [s.name, s.area, s.assignedSlots, s.sharedCount, s.attendance, s.lateMarks, s.leaves, s.uncovered])
+      ]);
+      logAudit('Export', 'Exported Schools Analytics CSV report.');
+    }
+
+    function exportSchoolCSV(id) {
+      const s = schools.find(x => x.id === id);
+      downloadCSV(`${s.name.replace(/\s+/g, '_')}.csv`, [
+        ['Staff Name', 'Role', 'Phone', 'Bus', 'Status'],
+        ...s.staff.map(st => [st.name, st.role, st.phone, st.bus, st.status])
+      ]);
+    }
+
+    // =====================================================================
+    // 3. FLEET & EXPENSES (With 4-Tab Slide-Over Bus Profile Drawer)
+    // =====================================================================
+    function filterFleet(el){const a=el.selectionStart,b=el.selectionEnd;state.fleetSearch=el.value;renderFleetView();const next=document.getElementById("fleet-search");next.focus({preventScroll:true});next.setSelectionRange(a,b)} function renderFleetView() {
+      const container = document.getElementById('view-container');
+      const filtered = buses.filter(b => {
+        const matchF = state.fleetFilter === 'All' || b.status === state.fleetFilter;
+        const q = state.fleetSearch.toLowerCase();
+        const matchQ = !q || b.display.toLowerCase().includes(q) || b.school.toLowerCase().includes(q) || b.driver.toLowerCase().includes(q);
+        return matchF && matchQ;
+      });
+
+      container.innerHTML = '<details class="p-4 bg-white rounded-xl mb-4"><summary>Driver fuel · simulated receipt</summary>Oakfield · DEMO-21 · 10 L · ₹1,035 · Demo only</details>'+fleetExtras()+`
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${['All', 'On Duty', 'Workshop', 'Standby'].map(f => `
+                <button onclick="state.fleetFilter='${f}'; renderFleetView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${state.fleetFilter === f ? 'bg-mint-200 text-charcoal' : 'bg-white text-muted hover:text-charcoal shadow-soft'}">${f}</button>
+              `).join('')}
+            </div>
+            <div class="relative sm:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="fleet-search" oninput="filterFleet(this)" placeholder="Search demo bus or school..."
+                class="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-gray-100 shadow-soft text-xs font-medium text-charcoal focus:outline-none focus:ring-2 focus:ring-mint-200" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            ${filtered.map(b => `
+              <div onclick="openBusDrawer('${b.id}')" class="cursor-pointer bg-white rounded-[20px] shadow-guru hover:shadow-guruHover p-5 transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                      <h3 class="text-base font-extrabold text-charcoal">${b.display}</h3>
+                      <p class="text-[11px] text-muted">${b.model}</p>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${b.status === 'On Duty' ? 'bg-mint-100 text-mint-700' : b.status === 'Workshop' ? 'bg-peach-100 text-peach-700' : 'bg-gray-100 text-charcoal'}">${b.status}</span>
+                  </div>
+                  <div class="space-y-1.5 text-xs text-muted mb-4">
+                    <p><strong class="text-charcoal">School:</strong> ${b.school}</p>
+                    <p><strong class="text-charcoal">Route:</strong> ${b.route}</p>
+                    <p><strong class="text-charcoal">EMI Due:</strong> ${b.emiDueDate} (${formatINR(b.emiAmount)})</p>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] font-bold text-muted uppercase">Cost / KM</p>
+                    <p class="text-sm font-extrabold tabular-nums ${b.odometerReliable ? 'text-mint-700' : 'text-peach-600'}">${b.odometerReliable ? `₹${b.costPerKm}/km` : 'Not recorded'}</p>
+                  </div>
+                  <span class="text-xs font-bold text-charcoal flex items-center gap-1">Open Profile <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById("fleet-search").value=state.fleetSearch;document.getElementById("expense-bus-filter").onchange=e=>{selectedBus=e.target.value;renderFleetView();};
+    }
+
+    function openBusDrawer(busId) {
+      state.drawerBusId = busId;
+      state.drawerTab = 'overview';
+      document.getElementById('drawer-overlay').classList.remove('hidden');
+      renderBusDrawer();
+    }
+
+    function renderBusDrawer() {
+      const b = buses.find(x => x.id === state.drawerBusId);
+      if (!b) return;
+      const tabBtn = (id, label) => `<button onclick="state.drawerTab='${id}'; renderBusDrawer();" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.drawerTab === id ? 'bg-mint-200 text-charcoal' : 'text-muted hover:bg-gray-100'}">${label}</button>`;
+
+      document.getElementById('drawer-content').innerHTML = `
+        <div class="p-6 space-y-6">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-charcoal">${b.display}</h3>
+              <p class="text-xs text-muted mt-0.5">${b.model} · ${b.school}</p>
+            </div>
+            <button onclick="closeDrawer()" class="p-2 rounded-xl bg-[#FAFAFA] hover:bg-gray-100 text-charcoal"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pb-3 border-b border-gray-100">
+            ${tabBtn('overview', 'Overview & Compliance')}
+            ${tabBtn('emi', 'EMI & Loan')}
+            ${tabBtn('fuel', 'Fuel Log')}
+            ${tabBtn('service', 'Service & Downtime')}
+          </div>
+
+          ${state.drawerTab === 'overview' ? `
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl ${b.odometerReliable ? 'bg-mint-50' : 'bg-peach-50'} flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-charcoal">Fuel + Maintenance Cost per KM</p>
+                  <p class="text-[11px] text-muted mt-0.5">${b.odometerReliable ? `Verified odometer (${b.currentKm})` : 'Odometer reading flagged — metric paused until verified.'}</p>
+                </div>
+                <span class="text-xl font-extrabold tabular-nums ${b.odometerReliable ? 'text-mint-700' : 'text-peach-700'}">${b.odometerReliable ? `₹${b.costPerKm}` : 'N/A'}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                ${Object.entries(b.compliance).map(([k, v]) => `
+                  <div class="p-3.5 rounded-2xl bg-[#FAFAFA]">
+                    <p class="text-[10px] font-bold uppercase text-muted">${k}</p>
+                    <p class="text-xs font-bold text-charcoal mt-1">${v.date}</p>
+                    <span class="inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${v.status === 'Valid' ? 'bg-mint-100 text-mint-700' : 'bg-peach-100 text-peach-700'}">${v.status}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.drawerTab === 'emi' ? `
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-peach-50 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-charcoal">Next EMI Due</p>
+                  <p class="text-[11px] text-muted">${b.emiDueDate}</p>
+                </div>
+                <span class="text-lg font-extrabold text-charcoal tabular-nums">${formatINR(b.emiAmount)}</span>
+              </div>
+              <div class="space-y-2">
+                ${b.emiHistory.map(e => `
+                  <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FAFAFA] text-xs">
+                    <span class="font-semibold text-charcoal">${e.month} <span class="text-muted font-normal">(${e.date})</span></span>
+                    <span class="font-bold text-mint-700 tabular-nums">${formatINR(e.amount)} · Paid</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.drawerTab === 'fuel' ? `
+            <div class="space-y-4">
+              <form onsubmit="submitDrawerFuelLog(event, '${b.id}')" class="p-4 rounded-2xl bg-[#FAFAFA] space-y-3">
+                <p class="text-xs font-bold text-charcoal">+ Add Fuel Entry</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <input id="df-litres" type="number" required placeholder="Litres" class="px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-medium">
+                  <input id="df-km" type="number" required placeholder="Odometer KM" class="px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-medium">
+                  <input id="df-cost" type="number" required placeholder="Cost (₹)" class="px-3 py-2 rounded-xl bg-white border border-gray-200 text-xs font-medium">
+                </div>
+                <button type="submit" class="w-full py-2 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold transition">Save Fuel Log</button>
+              </form>
+              <div class="space-y-2">
+                ${b.fuelLogs.map(f => `
+                  <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-gray-100 text-xs">
+                    <div>
+                      <p class="font-bold text-charcoal">${f.litres} L · ${f.km ? f.km + ' km' : 'KM Pending'}</p>
+                      <p class="text-[11px] text-muted">${f.date}</p>
+                    </div>
+                    <span class="font-extrabold text-charcoal tabular-nums">${formatINR(f.cost)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.drawerTab === 'service' ? `
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-[#FAFAFA] flex items-center justify-between text-xs">
+                <div>
+                  <p class="font-bold text-charcoal">Next Service Due</p>
+                  <p class="text-muted mt-0.5">${b.serviceDueDate} or ${b.serviceDueKm}</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-peach-100 text-peach-700 font-bold">Downtime: ${b.workshopDays} days</span>
+              </div>
+              <div class="space-y-2">
+                ${b.serviceHistory.length ? b.serviceHistory.map(sv => `
+                  <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-gray-100 text-xs">
+                    <div>
+                      <p class="font-bold text-charcoal">${sv.work}</p>
+                      <p class="text-[11px] text-muted">${sv.date} · ${sv.days} day(s)</p>
+                    </div>
+                    <span class="font-bold text-charcoal tabular-nums">${formatINR(sv.cost)}</span>
+                  </div>
+                `).join('') : '<p class="text-xs text-muted">No service history logged yet.</p>'}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function submitDrawerFuelLog(e, busId) {
+      e.preventDefault();
+      const b = buses.find(x => x.id === busId);
+      const litres = Number(document.getElementById('df-litres').value);
+      const km = Number(document.getElementById('df-km').value);
+      const cost = Number(document.getElementById('df-cost').value);
+      b.fuelLogs.unshift({ date: '21 Dec 2026', litres, km, cost });
+      logAudit('Fuel', `Added ${litres}L fuel (${formatINR(cost)}) for ${busId}.`);
+      showToast(`Fuel entry saved for ${busId}`, 'mint');
+      renderBusDrawer();
+    }
+
+    function openQuickAddFuelModal() { return openExpenseEditor('Fuel');
+
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-charcoal">Add Fuel Log</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-xl bg-[#FAFAFA] text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form onsubmit="submitQuickFuelModal(event)" class="space-y-3">
+            <select id="qf-bus" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-gray-200 text-xs font-semibold">
+              ${buses.map(b => `<option value="${b.id}">${b.id} — ${b.school}</option>`).join('')}
+            </select>
+            <div class="grid grid-cols-3 gap-3">
+              <input id="qf-litres" type="number" required placeholder="Litres" class="px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-gray-200 text-xs font-medium">
+              <input id="qf-km" type="number" required placeholder="Odometer KM" class="px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-gray-200 text-xs font-medium">
+              <input id="qf-cost" type="number" required placeholder="Cost (₹)" class="px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-gray-200 text-xs font-medium">
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold">Save Entry</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitQuickFuelModal(e) {
+      e.preventDefault();
+      const id = document.getElementById('qf-bus').value;
+      const b = buses.find(x => x.id === id);
+      const litres = Number(document.getElementById('qf-litres').value);
+      const km = Number(document.getElementById('qf-km').value);
+      const cost = Number(document.getElementById('qf-cost').value);
+      b.fuelLogs.unshift({ date: '21 Dec 2026', litres, km, cost });
+      logAudit('Fuel', `Logged ${litres}L (${formatINR(cost)}) for ${id}.`);
+      closeModal();
+      showToast(`Fuel logged for ${id}`, 'mint');
+    }
+
+    // =====================================================================
+    // 4. ACCOUNTS / TALLY
+    // =====================================================================
+    function renderAccountsView() {
+      const container = document.getElementById('view-container');
+      const filtered = tallyEntries.filter(t => state.accountsTab === 'All' || t.category === state.accountsTab);
+
+      container.innerHTML = tallyExtras()+`
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-[20px] shadow-guru p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2">
+              ${['All', 'Fuel', 'Service', 'Maintenance', 'EMI', 'Payroll'].map(tab => `
+                <button onclick="state.accountsTab='${tab}'; renderAccountsView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${state.accountsTab === tab ? 'bg-mint-200 text-charcoal' : 'bg-[#FAFAFA] text-muted hover:text-charcoal'}">${tab}</button>
+              `).join('')}
+            </div>
+            <button onclick="openTallyPreviewModal()" class="px-4 py-2.5 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold transition">
+              Preview Tally Export (${state.selectedTallyIds.size})
+            </button>
+          </div>
+
+          <div class="bg-white rounded-[20px] shadow-guru overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-[#FAFAFA] border-b border-gray-100">
+                  <tr class="text-[11px] font-bold text-muted uppercase tracking-wider">
+                    <th class="py-4 px-5 w-10"></th>
+                    <th class="py-4 px-4">Voucher / Reference</th>
+                    <th class="py-4 px-4">Category</th>
+                    <th class="py-4 px-4">Amount</th>
+                    <th class="py-4 px-4">Payment Status</th>
+                    <th class="py-4 px-5 text-right">Tally Posting Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-50 text-xs">
+                  ${filtered.map(t => `
+                    <tr class="hover:bg-[#FAFAFA]">
+                      <td class="py-4 px-5"><input type="checkbox" ${state.selectedTallyIds.has(t.id) ? 'checked' : ''} onchange="toggleTallyCheck('${t.id}')" class="w-4 h-4 rounded accent-mint-600"></td>
+                      <td class="py-4 px-4">
+                        <p class="font-bold text-charcoal">${t.ref}</p>
+                        <p class="text-[11px] text-muted">${t.id} · ${t.date}</p>
+                      </td>
+                      <td class="py-4 px-4 text-muted font-medium">${t.category}</td>
+                      <td class="py-4 px-4 font-extrabold text-charcoal tabular-nums">${formatINR(t.amount)}</td>
+                      <td class="py-4 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${t.paymentStatus === 'Paid' ? 'bg-mint-100 text-mint-700' : 'bg-peach-100 text-peach-700'}">${t.paymentStatus}</span>
+                      </td>
+                      <td class="py-4 px-5 text-right">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${t.tallyStatus === 'Posted' ? 'bg-mint-200 text-charcoal' : t.tallyStatus === 'Exported' ? 'bg-peach-100 text-peach-700' : 'bg-gray-100 text-muted'}">${t.tallyStatus}</span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTallyCheck(id) {
+      if (state.selectedTallyIds.has(id)) state.selectedTallyIds.delete(id);
+      else state.selectedTallyIds.add(id);
+      renderAccountsView();
+    }
+
+    function openTallyPreviewModal() {
+      const selected = tallyEntries.filter(t => state.selectedTallyIds.has(t.id));
+      openModal(`
+        <div class="p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-charcoal">Tally Export Voucher Preview</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-xl bg-[#FAFAFA] text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-2 max-h-60 overflow-y-auto">
+            ${selected.map(t => `
+              <div class="p-3.5 rounded-2xl bg-[#FAFAFA] flex items-center justify-between text-xs">
+                <div>
+                  <p class="font-bold text-charcoal">${t.id} · ${t.category}</p>
+                  <p class="text-[11px] text-muted">${t.ref}</p>
+                </div>
+                <span class="font-extrabold text-charcoal tabular-nums">${formatINR(t.amount)}</span>
+              </div>
+            `).join('') || '<p class="text-xs text-muted">Select at least one entry.</p>'}
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-[#FAFAFA] text-xs font-bold text-muted">Cancel</button>
+            <button onclick="executeTallyCSVExport()" class="px-4 py-2 rounded-xl bg-peach-200 hover:bg-peach-300 text-charcoal text-xs font-bold">Export CSV for Tally</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeTallyCSVExport() {
+      const selected = tallyEntries.filter(t => state.selectedTallyIds.has(t.id));
+      selected.forEach(t => { if (t.tallyStatus === 'Not Posted') t.tallyStatus = 'Exported'; });
+      cache.exports=tallyEntries.filter(t=>t.tallyStatus==='Exported').map(t=>t.id);saveReview();downloadCSV('Demo_Tally_Vouchers.csv', [
+        ['VoucherID', 'Date', 'Category', 'Reference', 'Amount', 'PaymentStatus', 'TallyStatus'],
+        ...selected.map(t => [t.id, t.date, t.category, t.ref, t.amount, t.paymentStatus, t.tallyStatus])
+      ]);
+      logAudit('Tally', `Exported ${selected.length} voucher(s) to Tally CSV.`);
+      saveReview();closeModal();renderAccountsView();
+    }
+
+    // =====================================================================
+    // 5. ADMIN CONTROLS
+    // =====================================================================
+    function renderAdminView() {
+      const container = document.getElementById('view-container');
+      container.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-wrap gap-2"><button onclick="addSchoolDemo()" class="px-4 py-2 rounded-xl bg-peach-200 text-xs font-bold">+ Add New School</button>
+            ${[
+              { id: 'geo', label: 'Geo-Areas (No Live GPS)' },
+              { id: 'users', label: 'Employee Accounts' },
+              { id: 'audit', label: 'Audit Log' },
+            ].map(tab => `
+              <button onclick="state.adminTab='${tab.id}'; renderAdminView();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${state.adminTab === tab.id ? 'bg-mint-200 text-charcoal' : 'bg-white text-muted shadow-soft hover:text-charcoal'}">${tab.label}</button>
+            `).join('')}
+          </div>
+
+          ${state.adminTab === 'geo' ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${geoAreas.map(g => `
+                <div class="bg-white rounded-[20px] shadow-guru p-5 flex items-center justify-between">
+                  <div>
+                    <h4 class="text-sm font-extrabold text-charcoal">${g.school}</h4>
+                    <p class="text-xs text-muted mt-0.5">${g.zone} · ${g.buses} buses · Radius: ${g.radius??"Not recorded"} m</p>
+                  </div>
+                  <button onclick="editGeoZone('${g.id}')" class="px-3.5 py-2 rounded-xl bg-peach-100 hover:bg-peach-200 text-peach-700 text-xs font-bold transition">Edit Zone</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${state.adminTab === 'users' ? `
+            <div class="bg-white rounded-[20px] shadow-guru overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-[#FAFAFA] border-b border-gray-100">
+                    <tr class="text-[11px] font-bold text-muted uppercase tracking-wider">
+                      <th class="py-4 px-6">Employee</th>
+                      <th class="py-4 px-4">Role / Scope</th>
+                      <th class="py-4 px-4">Status</th>
+                      <th class="py-4 px-6 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-50 text-xs">
+                    ${employees.map(u => `
+                      <tr>
+                        <td class="py-4 px-6">
+                          <p class="font-bold text-charcoal">${u.name}</p>
+                          <p class="text-[11px] text-muted">${u.email}</p>
+                        </td>
+                        <td class="py-4 px-4 text-muted font-medium">${u.role} · ${u.scope}</td>
+                        <td class="py-4 px-4">
+                          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${u.active ? 'bg-mint-100 text-mint-700' : 'bg-peach-100 text-peach-700'}">${u.active ? 'Active' : 'Disabled'}</span>
+                        </td>
+                        <td class="py-4 px-6 text-right space-x-2">
+                          <button onclick="showTempResetCode('${u.id}')" class="px-3 py-1.5 rounded-xl bg-mint-100 text-mint-700 text-[11px] font-bold hover:bg-mint-200 transition">Reset Password</button>
+                          <button onclick="toggleEmployee('${u.id}')" class="px-3 py-1.5 rounded-xl bg-[#FAFAFA] border border-gray-200 text-charcoal text-[11px] font-bold hover:bg-gray-100 transition">${u.active ? 'Disable' : 'Enable'}</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.adminTab === 'audit' ? `
+            <div class="bg-white rounded-[20px] shadow-guru p-5 space-y-3">
+              ${auditLogs.map(log => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-2xl bg-[#FAFAFA]">
+                  <div>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-mint-100 text-mint-700 mr-2">${log.category}</span>
+                    <span class="text-xs font-semibold text-charcoal">${log.detail}</span>
+                  </div>
+                  <span class="text-[11px] text-muted shrink-0">${log.user} · ${log.time}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+
+    function editGeoZone(id){editor('Simulated zone',fld('Radius (metres)','radius','required type="number" min="10" max="10000"'),f=>{schoolZones[id]={radius:Number(f.get('radius'))};logAudit('Demo zone','Radius updated');saveReview('admin')})} function toggleEmployee(id){
+      const u=employees.find(x=>x.id===id);if(!u)return;
+      u.active=!u.active;cache.disabled={...(cache.disabled||{}),[id]:!u.active};logAudit('Account','Changed a demo account status.');saveReview();renderAdminView();
+    }
+    function showTempResetCode(id){
+      const u=employees.find(x=>x.id===id);if(!u)return;
+      editor('Reset Employee Password · Demo','<p class="text-xs">Preview reset for <strong>'+u.name+'</strong>. No existing password is shown and no real credential or message changes.</p>',()=>{
+       logAudit('Security','Recorded a local demo reset request.');saveReview();closeModal();showToast('Demo reset request saved; no account was changed.','mint');
+      });
+    }
+function saveReview(target){cache.schools=savedSchools;cache.zones=schoolZones;cache.audit=auditLogs;localStorage.setItem('showcase-fiction-v1',JSON.stringify(cache));if(target){location.hash=target;location.reload();}}
+function editor(title,body,submit){openModal('<form id="review-form" class="p-6 space-y-4"><h3 class="text-lg font-extrabold">'+title+'</h3>'+body+'<div class="flex gap-2"><button type="submit" class="px-4 py-2 bg-mint-200 rounded-xl font-bold">Save demo</button><button type="button" onclick="closeModal()" class="px-4 py-2 bg-peach-100 rounded-xl font-bold">Cancel</button></div></form>');document.getElementById('review-form').onsubmit=e=>{e.preventDefault();submit(new FormData(e.target));};}
+const ctl='w-full border border-gray-200 rounded-xl p-2 mt-1';
+function fld(t,n,attr='required'){return '<label class="block text-xs font-bold">'+t+'<input class="'+ctl+'" name="'+n+'" '+attr+'></label>';}
+function addSchoolDemo(){editor('Add New School',fld('School name','name','required maxlength="100"')+fld('Branch / area','area','required maxlength="80"')+fld('Geofence radius (m)','radius','type="number" min="10" max="10000" step="1"'),f=>{const name=String(f.get('name')).trim(),area=String(f.get('area')).trim();if(!name||!area||schools.some(s=>s.name.toLowerCase()===safe(name).toLowerCase()))return showToast('Enter a new school name and branch','peach');const key='DEMO-SCH-'+Date.now();savedSchools.push({key,name,area,radius:Number(f.get('radius'))||null});logAudit('School','Added a school in the local demo.');saveReview('schools');});}
+function staffCalendar(id,period){const st=schools.flatMap(s=>s.staff).find(x=>x.id===id);if(!st)return;const month=typeof period==='string'&&/^\d{4}-\d{2}$/.test(period)?period:'2026-12';const [y,m]=month.split('-').map(Number);const days=new Date(Date.UTC(y,m,0)).getUTCDate();const rows=Array.from({length:days},(_,i)=>{const day=month+'-'+String(i+1).padStart(2,'0');const status=demoAttendance(st.key,day)||'No record';return '<tr><td class="p-2">'+df(day)+'</td><td class="p-2 font-bold">'+status+'</td></tr>';}).join('');openModal('<div class="p-6"><div class="flex justify-between"><h3 class="text-lg font-bold">'+st.name+' · Attendance</h3><button onclick="closeModal()">Close</button></div><p class="text-xs text-muted my-2">Fictional demo records, not linked to the staff app yet.</p><label class="text-xs">Month <input type="month" value="'+month+'" onchange="staffCalendar(\''+st.id+'\',this.value)"></label><table class="w-full divide-y mt-3 text-xs"><thead><tr><th class="text-left p-2">Date</th><th class="text-left p-2">Status</th></tr></thead><tbody class="divide-y">'+rows+'</tbody></table></div>');}
+function openExpenseEditor(kind='Fuel'){
+ const cats=['Fuel','EMI','Service','Maintenance'];const choices=uniq(demoEntries.map(r=>r[1]));
+ const sel=(label,name,opts,selected)=>'<label class="block text-xs font-bold">'+label+'<select class="'+ctl+'" name="'+name+'" required>'+opts.map(o=>'<option '+(o===selected?'selected':'')+'>'+safe(o)+'</option>').join('')+'</select></label>';
+ editor('Add Expense · Demo',sel('Category','cat',cats,kind)+sel('Demo bus','bus',choices,'')+sel('Payment','payment',['Pending','Paid'],'Pending')+fld('Record date','date','required type="date"')+fld('Due date, if applicable','due','type="date"')+fld('Amount (INR)','amount','required type="number" min="1" step="0.01"')+fld('Fuel (litres), if applicable','litres','type="number" min="0.1" step="0.1"')+fld('Odometer (km), if applicable','km','type="number" min="0"')+fld('Reference / note','note','required maxlength="120"'),f=>{const cat=f.get('cat'),bus=f.get('bus'),d=f.get('date'),paid=f.get('payment')==='Paid';if(!choices.includes(bus)||!cats.includes(cat))return;const row=['ADD-'+Date.now(),bus,cat,d,f.get('due')||null,paid?d:null,paid?'Paid':'Pending',Number(f.get('amount')),Number(f.get('litres'))||null,f.get('km')?Number(f.get('km')):null,String(f.get('note')).trim(),null,paid?'Ready':'Not ready'];cache.entries=[...(cache.entries||[]),row];logAudit('Expense','Added a fictional '+cat+' record.');saveReview('fleet');});
+}
+const expenseKinds=['Fuel','EMI','Service','Maintenance'];
+const paidRows=()=>demoEntries.filter(r=>r[5]&&r[7]!==null&&r[7]!==''&&expenseKinds.includes(r[2]));
+const summ=(arr)=>arr.reduce((sum,r)=>sum+Number(r[7]||0),0);
+let selectedExpense='Fuel',selectedBus='All demo buses';
+function miniBars(title,a){const total=Math.max(...a.map(x=>x[1]),1);return '<section class="bg-white rounded-[20px] shadow-guru p-5 space-y-3"><h3 class="font-extrabold">'+title+'</h3>'+a.map(([l,n],i)=>'<div><div class="flex justify-between text-xs font-semibold"><span>'+safe(l)+'</span><span>'+formatINR(n)+'</span></div><div class="h-2 bg-[#FAFAFA] rounded-xl mt-1"><div class="h-2 rounded-xl" style="background:'+(i%2?'#FFD29D':'#C6E6B7')+';width:'+Math.round(n/total*100)+'%"></div></div></div>').join('')+'</section>';}
+function applyExpenseFilter(){renderFleetView();}
+function fleetExtras(){
+const btn=(c)=>'<button class="bg-white rounded-[20px] shadow-guru p-4 text-left hover-lift '+(selectedExpense===c?'ring-2 ring-mint-300':'')+'" onclick="selectedExpense=\''+c+'\'; renderFleetView()"><strong>'+c+'</strong><p class="text-xs text-muted mt-1">'+demoEntries.filter(r=>r[2]===c).length+' demo records · Open details</p></button>';
+const busKeys=['All demo buses',...uniq(demoEntries.map(r=>r[1]))];
+const matched=demoEntries.filter(r=>r[2]===selectedExpense&&(selectedBus==='All demo buses'||r[1]===selectedBus));
+const summary=busKeys.slice(1).map(k=>[k,summ(paidRows().filter(r=>r[1]===k&&r[2]===selectedExpense))]);
+return '<div class="space-y-4 mb-5"><div class="flex justify-between items-center"><div><h2 class="font-extrabold">Fleet expense categories</h2><p class="text-xs text-muted">Fictional Fleet Demo records · charts show paid amounts only.</p></div><button class="px-3 py-2 rounded-xl bg-peach-200 text-xs font-bold" onclick="openExpenseEditor(selectedExpense)">+ Add Expense</button></div><div class="grid grid-cols-2 lg:grid-cols-4 gap-3">'+expenseKinds.map(btn).join('')+'</div><div class="grid lg:grid-cols-2 gap-4">'+miniBars('Paid '+selectedExpense+' by bus',summary)+'<div class="bg-white rounded-[20px] shadow-guru p-5"><h3 class="font-extrabold">'+selectedExpense+' register</h3><select id="expense-bus-filter" class="mt-2 border rounded-xl p-2 text-xs">'+busKeys.map(k=>'<option '+(k===selectedBus?'selected':'')+'>'+safe(k)+'</option>').join('')+'</select><div class="mt-3 space-y-2 max-h-64 overflow-auto">'+(matched.map(r=>'<div class="rounded-xl bg-[#FAFAFA] p-3 text-xs"><strong>'+safe(r[1])+' · '+formatINR(r[7])+'</strong> · '+safe(r[6])+'<p>'+safe(r[10])+' · '+df(r[3]||r[4])+'</p></div>').join('')||'<p class="text-xs text-muted">No records for this bus and category.</p>')+'</div></div></div></div>';
+}
+function tallyExtras(){
+ return '<div class="space-y-4 mb-5">'+miniBars('Demo voucher register · recorded amounts by category',expenseKinds.map(c=>[c,summ(demoEntries.filter(r=>r[2]===c))]))+'<p class="text-xs text-muted">Payment, service and EMI records below are illustrative. Preview or export does not post them to Tally.</p></div>';
+}
+function fleetPeriods(frame){
+const base=Date.UTC(2026,11,21);let bins;
+if(frame==='Last 12 Months'){bins=Array.from({length:12},(_,i)=>{const a=Date.UTC(2026,i,1),z=Date.UTC(2026,i+1,1);return [new Date(a).toLocaleDateString('en-IN',{month:'short',timeZone:'UTC'}),a,z];});}
+else if(frame==='Last 30 Days'){bins=Array.from({length:5},(_,i)=>{const a=base+(i*6-29)*86400000;return [df(new Date(a).toISOString().slice(0,10)),a,a+6*86400000];});}
+else{bins=Array.from({length:7},(_,i)=>{const a=base+(i-6)*86400000;return [df(new Date(a).toISOString().slice(0,10)),a,a+86400000];});}
+return {labels:bins.map(x=>x[0]),duty:bins.map(([l,a,z])=>summ(paidRows().filter(r=>['Service','Maintenance'].includes(r[2])&&Date.parse(iso(r[5]))>=a&&Date.parse(iso(r[5]))<z))/1000),fuel:bins.map(([l,a,z])=>summ(paidRows().filter(r=>r[2]==='Fuel'&&Date.parse(iso(r[5]))>=a&&Date.parse(iso(r[5]))<z))/1000),total:bins.map(([l,a,z])=>summ(paidRows().filter(r=>Date.parse(iso(r[5]))>=a&&Date.parse(iso(r[5]))<z))/1000)};
+}
+function alertsHTML(){return demoEntries.filter(r=>['Overdue','In workshop','Scheduled'].includes(r[6])).map(r=>'<button onclick="navigate(\'fleet\')" class="text-left hover-lift flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAFAFA]"><span><strong class="text-xs">'+safe(r[2]+' · '+r[1])+'</strong><p class="text-xs text-muted">'+safe(r[10])+' · '+df(r[4])+'</p></span><span class="text-xs font-bold px-2 py-1 rounded-lg bg-peach-100 text-peach-700">'+safe(r[6])+'</span></button>').join('');}
+
+window.addEventListener('DOMContentLoaded',()=>{ const page=location.hash.slice(1);  document.getElementById('app-shell').classList.remove('hidden'); navigate(['schools','fleet','admin','accounts'].includes(page)?page:'home'); });
+</script><script>addEventListener('pageshow',async()=>{try{if((await fetch('/owner-admin/session')).ok)return}catch{}location.replace('/owner-admin')})</script></body></html>

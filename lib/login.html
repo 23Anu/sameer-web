@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sameer · School Bus Fleet Management</title>
+  <link rel="preload" as="image" href="/login-art-v1.webp" fetchpriority="high">
+  <script src="/tailwind.js"></script>
+  <link rel="stylesheet" href="/login-fonts.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              amber: '#F5A623',
+              amberHover: '#E59412',
+              cream: '#FFF9F0',
+              sage: '#7EC89B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #EEF4FA 0%, #FFFFFF 50%, #FFF4E2 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.12);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  body{padding:clamp(12px,1.6vw,28px);background:linear-gradient(125deg,#e3effa,#fffcf5 55%,#fff0d5)}
+.shell{width:min(100%,1240px);display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:1.3rem;box-shadow:0 12px 25px #0f172a21;overflow:hidden;container-type:inline-size}
+.hero{margin:1.4cqw 0 1.4cqw 1.4cqw;position:relative;border-radius:1.5cqw;overflow:hidden;background:linear-gradient(135deg,#e3effa,#f8f8f2 52%,#fff6e4);display:flex;flex-direction:column;justify-content:center}
+.art{position:relative;aspect-ratio:490/424;width:100%}
+.art>*{position:absolute}
+.scene{width:100%;filter:drop-shadow(0 4px 5px #26354d20)}
+.orbit{inset:22% 20% 11% 19%;border:1px solid #efb650;border-radius:50%;transform:rotate(-18deg)}
+.orbit:after{content:'';position:absolute;inset:-6%;border-radius:50%;border:1px solid #e9ba6066}
+.route{width:61%;right:4%;bottom:-3%}
+.bus{width:48%;left:21%;top:33%;filter:drop-shadow(0 6px 4px #29344626)}
+.stats{left:9%;top:67%;width:30%;padding:.35cqw .85cqw;border-radius:.8cqw;font-size:.85cqw;line-height:2.2cqw}
+.stats div+div{border-top:1px solid #e2e8f0}
+.stats b{float:right}
+.caption{text-align:center;padding:.3cqw 1cqw 2.5cqw}
+.caption h2{font-size:2.45cqw;letter-spacing:-.04em;font-weight:700}
+.caption p{font-size:1.16cqw;color:#334155}
+.panel{padding:2.5cqw 3cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.panel>div:first-child{align-self:end;font-size:max(10px,1cqw);gap:1.65cqw;color:#1e293b}
+.panel>div:last-child{font-size:max(10px,.96cqw)}
+.panel .fields{width:64%;margin:3cqw auto}
+.fields>div:first-child{margin-bottom:2.1cqw}
+.fields>div:first-child>div{gap:.65cqw}
+.fields>div:first-child span:first-of-type,.fields h1{font-size:2.25cqw;letter-spacing:-.045em;font-weight:700;line-height:1.25}
+.fields>div:nth-child(2){margin-bottom:2cqw}
+.fields p,.fields label,#loginForm>div:nth-child(3){font-size:max(10px,.95cqw);line-height:1.45;margin-top:.25cqw}
+.fields h1+p{font-size:max(11px,1.1cqw)}
+#loginForm input{height:max(32px,3.15cqw);font-size:max(11px,1.05cqw);padding-left:3cqw;border-radius:.7cqw}
+#loginForm input+button{padding-right:1cqw}
+#loginForm .pointer-events-none{padding-left:.95cqw}
+#loginForm svg{width:1.3cqw}
+#loginForm>div:nth-child(3){padding:0;margin-top:1.2cqw}
+#loginForm>div:nth-child(3)>span:last-child{font-size:.8cqw;padding:.15cqw .55cqw}
+#loginForm button[type=submit]{font-size:max(11px,1.05cqw);padding:.8cqw;border-radius:.8cqw;margin-top:1.4cqw;background:#ffa62c}
+#loginForm button[type=submit]:hover{background:#f2981d}
+#loginForm p{padding:0;margin-top:1.35cqw;color:#536177}
+#loginForm #error{color:#b91c1c}
+@media(max-width:880px){
+.shell{display:flex;flex-direction:column-reverse;max-width:530px}
+.panel{padding:24px 16px}
+.panel .fields{width:min(100%,380px);margin:32px auto}
+.panel>div:first-child{gap:16px;font-size:11px}
+.fields>div:first-child span:first-of-type,.fields h1{font-size:24px}
+.fields>div:first-child,.fields>div:nth-child(2){margin-bottom:22px}
+.fields p,.fields label,#loginForm>div:nth-child(3){font-size:12px}
+#loginForm input{height:46px;padding-left:38px;font-size:16px;border-radius:10px}
+#loginForm .pointer-events-none{padding-left:12px}
+#loginForm svg{width:16px}
+#loginForm input+button{padding-right:14px}
+#loginForm>div:nth-child(3){margin-top:16px}
+#loginForm>div:nth-child(3)>span:last-child{font-size:10px;padding:3px 6px}
+#loginForm button[type=submit]{font-size:15px;padding:12px;margin-top:18px;border-radius:12px}
+#loginForm p{margin-top:14px}
+.hero{margin:0 10px 10px;border-radius:16px}
+.caption h2{font-size:4.6cqw}.caption p{font-size:2.9cqw}.caption{padding-bottom:6cqw}
+.stats{font-size:1.65cqw;line-height:4cqw;padding:1cqw 1.4cqw}
+}
+  /* Desktop coordinates scale from the approved 1008 × 536 card. */
+.shell{width:min(95.91vw,max(880px,168vh),1640px);border-radius:1.65vw}
+.hero{margin:1.389cqw 0 1.389cqw 1.389cqw;background:linear-gradient(132deg,#e3effa,#f7f7f2 53%,#fff6e5)}
+.art{aspect-ratio:490/424}
+.art::before{content:"";position:absolute;inset:0;background:url(/login-art-v1.webp) 5.3476% 26.374% / 214.49% auto no-repeat;clip-path:polygon(0 0,100% 0,100% 54%,66% 54%,63% 39%,35% 39%,24% 42%,24% 53%,0 53%);z-index:1}
+.bus{width:47.8%;top:33.4%;left:20.4%;z-index:3}
+.route{width:62%;bottom:-.5%;right:5%;z-index:2;clip-path:polygon(0 62%,26% 53%,44% 38%,65% 33%,73% 30%,78% 36%,90% 42%,100% 40%,100% 100%,0 100%)}
+.stats{z-index:4;left:9%;top:67.25%;width:29.4%;line-height:2.18cqw;font-weight:500;box-shadow:0 .5cqw 1cqw #22374a22}
+.caption{padding:0 1cqw 2.77cqw}
+.caption h2{letter-spacing:-.024em;font-size:2.39cqw;line-height:4.06cqw;font-weight:650}
+.caption p{font-size:1.15cqw;line-height:1.5cqw}
+@media(min-width:881px){
+ body{padding:0 2.57vw 0 1.522vw}
+ .shell{position:relative;border-radius:1.8cqw}
+ .panel{position:relative;padding:2.38cqw 2.98cqw}
+ .panel>div:first-child{font-size:1cqw;font-weight:450}
+ .panel>div:last-child{font-size:.925cqw;transform:translateX(-.3cqw)}
+ .fields{position:absolute;top:9.03cqw;left:10.62cqw}
+ .panel .fields{width:28.175cqw;margin:0}
+ .fields>div:first-child>div{height:2.68cqw}
+ .fields>div:first-child>div svg{width:2.65cqw;height:2.65cqw}
+ .fields>div:first-child span:first-of-type,.fields h1{font-size:2.26cqw;letter-spacing:-.03em;font-weight:650;line-height:2.7cqw}
+ .fields>div:first-child p{margin-top:.4cqw;line-height:1.3cqw}
+ .fields>div:first-child{margin-bottom:2.5cqw}
+ .fields h1+p{margin-top:.3cqw;line-height:1.5cqw;font-size:1.08cqw}
+ .fields>div:nth-child(2){margin-bottom:2.1cqw}
+ .fields label{margin:0 0 .42cqw;font-size:.95cqw;line-height:1.22cqw}
+ #loginForm>div:nth-child(2){margin-top:1.48cqw}
+ #loginForm input{height:3.16cqw;font-size:1.04cqw;padding-left:2.95cqw;color:#334155;border-color:#d4dce5;background:#f8fafb}
+ #loginForm>div:nth-child(3){margin-top:1.32cqw;font-size:.945cqw;height:1.42cqw}
+ #loginForm>div:nth-child(3)>span:last-child{line-height:1cqw;background:#edf1f5;font-weight:500}
+ #loginForm button[type=submit]{margin-top:1.4cqw;height:3.27cqw;background:#ffa634;font-weight:600;box-shadow:0 .4cqw .85cqw #f5a62340}
+ #loginForm p{margin:1.3cqw 0 0;font-size:.93cqw}
+ #loginForm #error{margin-top:.6cqw}
+}
+@media(max-width:880px){
+.shell{width:100%;border-radius:18px}
+.hero{margin:0 10px 10px}
+.stats{line-height:4cqw}
+.caption h2{font-size:4.6cqw;line-height:7cqw}.caption p{font-size:2.9cqw;line-height:5cqw}.caption{padding-bottom:6cqw}
+}.art::after{content:"";position:absolute;inset:0;background:url(/login-art-v1.webp) 5.3476% 26.374% / 214.49% auto no-repeat;clip-path:polygon(69% 55%,74% 55%,74% 60%,72% 64%,70% 62%,69% 59%);z-index:3}
+@media(min-width:881px){
+.shell{top:-1px}
+.fields>div:first-child p{font-size:.93cqw;letter-spacing:-.014em}
+.fields h1{font-size:2.32cqw;font-weight:640}
+.fields label{letter-spacing:-.02em}
+#loginForm>div:nth-child(3){margin-top:1.48cqw}
+#loginForm p{margin-top:1.4cqw}
+.caption h2{letter-spacing:-.019em}
+.caption p{letter-spacing:-.015em}
+.panel>div:first-child{gap:1.6cqw}
+}</style>
+<link rel="icon" type="image/webp" href="/logo-fast-v1.webp"></head>
+<body class="min-h-screen flex items-center justify-center font-sans text-slate-900">
+
+  <main class="shell">
+    <section class="hero" aria-label="Illustrative demo fleet">
+ <div class="art" title="Illustrative demo figures only" aria-hidden="true">
+  <div class="orbit"></div>
+  <svg class="scene" viewBox="0 0 490 424" fill="none">
+   <defs>
+    <radialGradient id="mint" cx=".3" cy=".2" r=".8"><stop stop-color="#ecfffd"/><stop offset="1" stop-color="#80bdb1"/></radialGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff2b5"/><stop offset="1" stop-color="#e29b36"/></linearGradient>
+    
+   </defs>
+   <g fill="url(#mint)"><circle cx="53" cy="234" r="10"/><circle cx="427" cy="253" r="6"/><circle cx="378" cy="382" r="4"/></g>
+   <g fill="url(#gold)"><circle cx="69" cy="267" r="5"/><circle cx="414" cy="360" r="11"/><ellipse cx="278" cy="67" rx="10" ry="7" stroke="url(#gold)" stroke-width="4" fill="none" transform="rotate(-32 278 67)"/></g>
+   </svg>
+  <img class="route" src="/login-route-1000-v1.webp" srcset="/login-route-1000-v1.webp 1000w, /login-route-1600-v1.webp 1600w, /login-route-fast-v1.webp 2106w" sizes="(max-width: 550px) 58vw, (max-width: 880px) 316px, 500px" alt="">
+  <img class="bus" src="/login-bus-768-v1.webp" srcset="/login-bus-768-v1.webp 768w, /login-bus-1200-v1.webp 1200w, /login-bus-fast-v1.webp 2240w" sizes="(max-width: 550px) 46vw, (max-width: 880px) 245px, 385px" fetchpriority="high" alt="">
+  <div class="stats glass-card">
+    <div>▤　Active Buses: <b>124 / 130</b></div>
+    <div>◷　On-Time Arrival: <b>98.6%</b></div>
+    <div>♙　Drivers Online: <b>118</b></div>
+  </div>
+ </div>
+ <div class="caption"><h2>Smart Fleet. Safer Commutes.</h2><p>Fictional school transport preview · Sample statistics</p></div>
+</section>
+    <div class="panel">
+      <div class="flex items-center justify-end gap-5 text-xs font-medium text-slate-500">
+        <a aria-disabled="true" title="Unavailable in the local demo" class="hover:text-slate-900 transition">Support</a>
+        <a aria-disabled="true" title="Unavailable in the local demo" class="hover:text-slate-900 transition">Documentation</a>
+        <button type="button" disabled class="flex items-center gap-1 text-slate-700 font-semibold hover:text-slate-900 transition">
+          English (IN)
+        </button>
+      </div>
+
+      <!-- Centered Form Wrapper -->
+      <div class="w-full fields mx-auto my-8">
+
+        <!-- Brand Logo -->
+        <div class="flex flex-col items-center text-center mb-8">
+          <div class="flex items-center gap-2.5">
+            <svg width="27" height="27" viewBox="290 0 956 956" role="img" aria-label="Sameer Travel Ltd" class="bg-slate-50 rounded-lg"><image href="/logo-fast-v1.webp" width="1536" height="1024"/></svg>
+            <span class="text-2xl font-extrabold tracking-tight text-slate-900">Sameer</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-sage mt-1"></span>
+          </div>
+          <p class="text-xs font-medium text-slate-500 mt-1.5">
+            School Bus Fleet Management · Personal demo
+          </p>
+        </div>
+
+        <!-- Heading -->
+        <div class="text-center mb-7">
+          <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Welcome Back</h1>
+          <p class="text-sm text-slate-500 mt-1">Sign in to manage your school bus fleet</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4">
+          <!-- Admin ID / Email -->
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Admin ID / Email
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <input
+                id="login-email" autocomplete="username"
+                type="text"
+                value="OWNER-DEMO"
+                placeholder="OWNER-DEMO"
+                required
+                class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </span>
+              <input
+                id="login-password" autocomplete="current-password"
+                type="password"
+                placeholder="Enter password"
+                required
+                class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 focus:bg-white transition"
+              />
+              <button
+                type="button"
+                id="togglePassword"
+                aria-label="Toggle password visibility"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 transition"
+              >
+                <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Meta Row -->
+          <div class="flex items-center justify-between pt-1 pb-2 text-xs">
+            <span class="text-slate-500">Fictional demo · <span class="font-medium text-slate-700">OWNER-DEMO</span></span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold border border-slate-200/80">
+              RBAC Protected
+            </span>
+          </div>
+
+          <!-- Sign In Button -->
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-brand-amber hover:bg-brand-amberHover active:scale-[0.99] text-slate-900 font-bold text-sm shadow-[0_8px_20px_-6px_rgba(245,166,35,0.55)] flex items-center justify-center gap-2 transition"
+          >
+            Sign In
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <p class="text-center text-xs text-slate-400 pt-1">
+            Use your local Owner demo password.
+          </p>
+          <p hidden role="alert" id="error"></p>
+        </form>
+      </div>
+
+      <!-- Footer Support Link -->
+      <div class="text-center text-xs text-slate-500">
+        Need help?
+        <a aria-disabled="true" title="Unavailable in the local demo" class="font-semibold text-slate-800 hover:text-amber-600 transition">
+          Contact Fleet Support
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive Scripts -->
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('login-password');
+
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      togglePassword.classList.toggle('text-amber-600', isPassword);
+    });
+
+    document.getElementById('loginForm').addEventListener('submit',async event=>{
+      event.preventDefault()
+      const submit=event.currentTarget.querySelector('[type=submit]')
+      const error=document.getElementById('error')
+      submit.disabled=true
+      error.hidden=true
+      try{
+        const id=document.getElementById('login-email').value.trim()
+        const r=await fetch('/owner-admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,password:passwordInput.value})})
+        if(r.ok)return location.reload()
+        error.textContent=r.status===429?'Try again in a minute.':'Check your Owner ID and password.'
+      }catch{error.textContent='Demo server unavailable.'}
+      finally{passwordInput.value='';submit.disabled=false}
+      error.hidden=false
+    })
+  </script>
+</body>
+</html>
