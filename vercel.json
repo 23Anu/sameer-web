@@ -1,1 +1,32 @@
-{"git":{"deploymentEnabled":false}}
+{
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/owner-admin",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/owner-admin",
+      "destination": "/api/owner?view=home"
+    },
+    {
+      "source": "/owner-admin/login",
+      "destination": "/api/owner?view=login"
+    },
+    {
+      "source": "/owner-admin/logout",
+      "destination": "/api/owner?view=logout"
+    },
+    {
+      "source": "/owner-admin/session",
+      "destination": "/api/owner?view=session"
+    },
+    {
+      "source": "/owner-admin/sample.js",
+      "destination": "/api/owner?view=sample"
+    }
+  ]
+}
